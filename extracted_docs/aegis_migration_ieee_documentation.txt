@@ -1,0 +1,109 @@
+Aegis-Migrate: Autonomous Database Migration Engine with Neural SQL Transpilation
+1 Sashi Pritam Manandi Anand                                                    
+RMG Bench
+Data Engineer Intern
+Incedo Inc. Chennai
+
+
+
+
+
+
+
+
+Abstract — The modernization of legacy data infrastructure (such as Oracle, Teradata, and PostgreSQL) to cloud-native data warehouses like Google BigQuery is a critical enterprise initiative. However, traditional migration strategies suffer from extended downtime, high manual effort in rewriting procedural SQL, and risk of data inconsistencies. Aegis-Migrate proposes a novel, fully autonomous migration engine that achieves zero-downtime using real-time Change Data Capture (CDC) streaming via Debezium and Apache Kafka. Concurrently, it employs a dual-layered Neural SQL Transpiler—combining deterministic Abstract Syntax Tree (AST) parsing with Large Language Model (LLM) intelligence—to automate the translation of complex, procedural database logic. This document outlines the system architecture, component implementation, and deployment protocols, serving as both an IEEE-style technical report and an actionable operations manual.
+
+1. Introduction
+Data engineering teams face significant bottlenecks when deprecating legacy monolithic databases in favor of scalable cloud solutions. Two primary challenges emerge: 1. Data Portability: Moving petabytes of data without interrupting downstream analytical applications. 2. Logic Portability: Translating thousands of proprietary SQL queries, views, and stored procedures (e.g., PL/SQL, T-SQL) into Google BigQuery Standard SQL.
+Aegis-Migrate addresses these challenges by decoupling the data streaming pipeline from the logical schema translation. It provides a robust, self-healing pipeline orchestrated by Apache Airflow, integrating streaming ingestion, an AI-powered FastAPI transpilation agent, and a cryptographic parity validation engine.
+1.1 Objectives
+Establish an active-active data replication state with zero downtime.
+Translate >95% of legacy SQL queries automatically using deterministic AST and LLM fallbacks.
+Provide continuous mathematical validation of data parity () before the final cutover.
+
+2. System Architecture
+The architectural design of Aegis-Migrate emphasizes modularity, horizontal scalability, and fault tolerance. The system is split into three main macro-services: 
+1. Ingestion & Streaming Layer 
+2. Compute & Intelligence Layer 
+3. Orchestration & Validation Layer
+2.1 Macro-Architecture Flowchart
+
+3. Core Components & Technical Implementation
+3.1 Zero-Downtime CDC Pipeline (/migrator/)
+To bypass the limitations of batch exports (pg_dump or proprietary export tools), Aegis-Migrate listens to the source database’s Write-Ahead Log (WAL) via Debezium.
+Event Capture: Debezium standardizes mutations into a JSON payload representing {"before": {}, "after": {}, "op": "c/u/d"}.
+Kafka Buffering: Events are pushed to an Apache Kafka topic (e.g., dbserver1.public.legacy_table), decoupling source throughput from BigQuery ingestion speed.
+BigQuery Sink (kafka_to_bq.py): A Python-based Kafka Consumer continuously polls the topic. It parses the CDC event, extracts the exact operation type (_aegis_op), appends synchronization metadata (_aegis_synced_at), and performs a streaming JSON insert to BigQuery shadow tables.
+3.2 Neural SQL Transpiler (/aegis_agent/)
+Traditional regex-based parsers fail on deeply nested procedural code. The Aegis Transpiler Engine (transpiler.py) utilizes a dual-layered approach exposed via a highly concurrent FastAPI backend (main.py).
+Layer 1: Deterministic Transformation (SQLGlot): For standard SELECT, JOIN, and GROUP BY logic, sqlglot parses the string into an Abstract Syntax Tree, replacing dialects (e.g., memsql to bigquery) mathematically.
+Layer 2: AI Neural Fallback (LangChain + Llama 3): If the parser detects procedural keywords (DECLARE, PROCEDURE, FUNCTION) or throws a ParseError, it catches the exception and routes the raw SQL to an LLM chain. The LLM acts as an expert Google Cloud Data Architect to intelligently rewrite loops and variables into BigQuery equivalents (e.g., Javascript UDFs or procedural scripts).
+3.3 Parity Validation Engine (/airflow/)
+Data migration is untrustworthy without automated verification. Apache Airflow (parity_score_validation.py) runs scheduled DAGs to compare the cryptographic checksums and row counts between the legacy database and BigQuery.
+Parity Metric (): Represented as a float, targeting 1.0. If , the DAG fails, raising a critical exception to halt cutover procedures.
+
+4. Execution & Data Flow Analysis
+4.1 Data Pipeline: CDC to BigQuery
+The following diagram illustrates the life-cycle of a single UPDATE transaction originating in the legacy system.
+
+4.2 Execution Logic: Transpiler API
+How a query is processed by the AI Agent.
+
+5. Repository Structure
+The codebase is logically separated by execution environment to allow independent containerization and deployment.
+d:\incedo\3\├── README.md                      # High-level project context├── project_explanation.md         # Detailed technical write-up├── requirements.txt               # Python dependencies├── demo.py                        # Standalone evaluation script├── streamlit_app.py               # Interactive Frontend UI for Transpiler│├── aegis_agent/                   # Transpiler & API Backend│   ├── main.py                    # FastAPI application definition│   ├── transpiler.py              # Dual-layered SQLGlot/LLM engine│   └── schema_observer.py         # Mock schema monitoring daemon│├── airflow/                       # Workflow Orchestration│   └── dags/│       ├── migration_controller.py      # Registers Debezium CDC Connectors│       └── parity_score_validation.py   # DAG for calculating P-Score│├── docker/                        # Local Infrastructure definition│   ├── docker-compose.yaml        # Kafka, Zookeeper, Postgres cluster│   └── init.sql                   # Legacy DB seeding script│├── gcp_scripts/                   # Cloud Provisioning Shell Scripts│   └── deploy.sh                  # Sets up BQ Datasets & IAM│└── migrator/                      # Streaming Consumption Logic    └── kafka_to_bq.py             # Python Kafka-to-BigQuery connector
+
+6. Configuration & Setup Parameters
+The system relies heavily on environment variables for secure and flexible deployment.
+6.1 Environment Variables Configuration
+Variable Name
+Default / Example Value
+Component
+Description
+KAFKA_BROKERS
+localhost:29092
+migrator
+Comma-separated list of Kafka brokers.
+KAFKA_TOPIC
+dbserver1.public.legacy_table
+migrator
+Debezium sink topic to consume CDC events from.
+BQ_DATASET
+aegis_shadow
+migrator
+The target BigQuery dataset for shadow tables.
+BQ_TABLE
+legacy_table_shadow
+migrator
+The target BigQuery table to stream events into.
+USE_LLM_TRANSPILER
+false
+aegis_agent
+Feature flag to enable Llama 3 / LangChain fallback.
+GOOGLE_APPLICATION_CREDENTIALS
+/path/to/sa.json
+global
+Path to GCP Service Account for BQ authentication.
+6.2 Deployment Instructions
+Infrastructure Initialization: Navigate to /docker/ and run docker-compose up -d. This provisions the simulated legacy environment (PostgreSQL), Kafka brokers, and the Debezium connector.
+Streaming Pipeline Activation: Run python migrator/kafka_to_bq.py to initiate the real-time consumption loop from Kafka to BigQuery.
+API Services: Launch the neural transpiler via uvicorn aegis_agent.main:app --host 0.0.0.0 --port 8000.
+
+7. Interactive User Interface (Streamlit)
+Aegis-Migrate includes a visual frontend (streamlit_app.py) for Data Architects to test the transpilation logic in real-time, verifying how complex legacy functions translate to modern cloud-native functions.
+Initial UI State
+
+Streamlit Initial State
+Successful Transpilation State
+
+Streamlit Transpiled State
+
+8. Logs and Terminal Demonstrations
+8.1 Kafka to BigQuery Streaming Log
+Below is an example of the terminal output when running kafka_to_bq.py in mock mode (simulating BQ inserts).
+$ python migrator/kafka_to_bq.pyStarting Aegis Kafka-to-BigQuery Migrator...Warning: BigQuery client failed to initialize (continuing in mock mode): ...Listening for CDC events...[dbserver1.public.legacy_table] BQ MOCK INSERT: {"payload": {"before": null, "after": {"id": 101, "status": "active"}, "op": "c"}}...[dbserver1.public.legacy_table] BQ MOCK INSERT: {"payload": {"before": {"id": 101, "status": "active"}, "after": {"id": 101, "status": "suspended"}, "op": "u"}}...
+8.2 Parity Validation Airflow Execution
+Output generated by the aegis_parity_score_validation DAG task.
+[2026-04-29T10:00:00.000+0000] {python.py:177} INFO - Executing Validation Engine: Parity Score Calculation[2026-04-29T10:00:01.200+0000] {python.py:177} INFO - Validation complete. Parity Score: P = 0.9942[2026-04-29T10:00:01.201+0000] {python.py:177} INFO - SUCCESS: Data parity validated across legacy and BigQuery systems.
+9. Conclusion
+Aegis-Migrate successfully demonstrates a paradigm shift in data modernization. By automating the migration of both the data state (via CDC) and the logical state (via Neural Transpilation), organizations can reduce migration timelines by estimated months while virtually eliminating cut-over downtime. The integration of LLMs for complex parsing serves as a powerful safety net, converting legacy procedural technical debt into scalable, modernized BigQuery code. Future expansions will involve enhancing the schema_observer.py to automate DDL evolution and extending transpilation support to SnowFlake and Databricks endpoints.

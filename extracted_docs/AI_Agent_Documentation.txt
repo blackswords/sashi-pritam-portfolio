@@ -1,0 +1,130 @@
+DocuGuard: AI-Powered Autonomous Quality Gate & Semantic Pipeline
+1 Sashi Pritam Manandi Anand                                                    
+RMG Bench
+Data Engineer Intern
+Incedo Inc. Chennai
+
+
+
+Abstract- As software engineering scales, maintaining parity between high-level documentation (e.g., Jira requirements, Confluence specifications) and low-level source code becomes increasingly difficult, resulting in Documentation Drift. DocuGuard is an autonomous AI-powered CI/CD quality gate designed to mathematically validate that committed code logic perfectly aligns with stated human documentation. Operating as a robust Data Engineering pipeline, it leverages Extract, Transform, Load (ETL) methodologies to ingest code and text via APIs, process Abstract Syntax Trees (AST), map concepts to 384-dimensional semantic vectors using Sentence-Transformers, and apply cosine similarity logic. When anomalies are detected, it invokes an autonomous Large Language Model (LLM) agent to execute root-cause analysis and generate corrective actions.
+
+1. Introduction
+1.1 Problem Statement
+In modern iterative development lifecycles, Product Managers define requirements in ticketing systems, while developers push iterative code updates via Pull Requests (PRs). Traditional CI/CD tools can validate syntax, compilation, and unit test pass rates, but they entirely fail to validate semantic compliance—whether the code actually does what the human English documentation requested.
+1.2 Proposed Solution: DocuGuard
+DocuGuard bridges this gap by introducing a deterministic mathematical validation step into the CI/CD pipeline. It utilizes natural language processing (NLP), local vector databases (ChromaDB), and autonomous AI reasoning (Llama-3 via Groq) to evaluate PRs. By preventing mismatched code from merging into production environments, it ensures a single source of truth across enterprise architectures. Furthermore, it enforces document quality through strict structural template compliance checking.
+
+2. System Architecture & High-Level Design
+The system employs a highly modular, decoupled architecture, separating data extraction, mathematical comparison, AI reasoning, and presentation layers.
+2.1 Layer Hierarchy
+Ingestion Layer: API consumers that pull raw text and code diffs from external systems.
+Semantic Engine Layer: The core mathematical framework that converts natural languages and programming languages into spatial numerical vectors.
+Agentic Reasoning Layer: An LLM-powered fallback mechanism that acts as a Senior Engineer to diagnose validation failures.
+Interface / Application Layer: RESTful APIs (FastAPI) and front-end visualizations (Streamlit) for pipeline interactions.
+DevOps / Orchestration Layer: GitHub Actions and Docker pipelines for cross-environment deployments.
+
+2.2 Core Architecture Diagram
+
+
+3. Data Engineering Pipeline & ETL Workflow
+DocuGuard operates on foundational Data Engineering principles. Every PR evaluation is treated as a micro-batch ETL task.
+3.1 Extract
+Data is pulled asynchronously via REST APIs (github_client.py, jira_client.py). This raw data is unstructured and noisy (e.g., Python code containing irrelevant comments and whitespace).
+3.2 Transform
+The transformation phase involves two critical steps: 1. Syntactic Cleansing (AST): Python’s ast module parses the raw code, explicitly stripping ast.Constant docstrings and inline comments. The remaining nodes are unparsed back into pure functional text. 2. Vectorization: The cleansed text strings are hashed (SHA-256) and checked against a local DiskCache. If absent, a local SentenceTransformer (all-MiniLM-L6-v2) processes the text into a dense array of 384 floating-point numbers.
+3.3 Load & Analyze
+The vectors are loaded into a persistent ChromaDB store. The analysis.py module then runs matrix operations (Dot Product over Vector Magnitude) to derive the Cosine Similarity metric.
+3.4 Data Flow Visualization
+
+
+4. Component-Level Implementation
+4.1 System Directory Architecture
+DocuGuard/├── .github/│   └── workflows/│       └── docuguard.yaml       # CI/CD Runner Configuration├── api/│   ├── __init__.py│   ├── agent.py                 # LLM Integrations (Groq/Ollama)│   ├── main.py                  # FastAPI Backend Server & Routers│   └── models.py                # Pydantic Schemas (Strict Types)├── cache/                       # DiskCache Persistence Directory├── dashboard/│   └── app.py                   # Streamlit Visualization UI├── db/                          # ChromaDB Vector Persistence Directory├── docker/│   ├── docker-compose.yaml      # Orchestration Network Definition│   └── Dockerfile               # Linux Container Instructions├── engine/│   ├── __init__.py│   ├── analysis.py              # Mathematical Computation Core│   ├── embedding.py             # NLP Transformer Inference│   └── vector_db.py             # Vector Database Interfaces├── ingest/│   ├── __init__.py│   ├── confluence_client.py     # Wiki Data Extractor│   ├── github_client.py         # Repo Data Extractor│   ├── jira_client.py           # Ticketing Tracker Extractor│   └── parser.py                # AST (Abstract Syntax Tree) Processor├── .env                         # Secrets (Ignored by Git)├── ARCHITECTURE.md              # System Core Documentation├── mock_test.py                 # Offline End-to-End Simulation Harness├── project_mastery_guide.md     # Deep-dive Operational Guide└── README.md                    # Project Entrypoint
+4.2 Module Deep Dives
+ingest/parser.py (AST Processor): Ensures that semantic analysis evaluates what the code executes, not what developers claimed in the comments. It traverses the python tree nodes and prunes descriptive elements.
+engine/embedding.py: Operates 100% locally on CPU to avoid sending proprietary corporate code to external cloud providers.
+api/agent.py: A sophisticated prompt-engineering layer. Configured with a System persona of a “Strict Lead Quality Assurance Engineer.” It parses vector failures and formats outputs into strictly typed JSON containing missing_updates and suggested_markdown.
+api/main.py: The conductor. It handles HTTP webhooks from GitHub, orchestrates the ingestion extraction, runs the math engine, and finally returns the ultimate payload.
+
+5. Execution Sequences & State Management
+When an event triggers the pipeline, strict state orchestration is managed by FastAPI’s asynchronous event loops.
+5.1 CI/CD Orchestration Sequence
+
+
+6. Configurations & Parameters
+DocuGuard relies on dynamic configurations to toggle behaviors between environments (e.g., Cloud LLM vs Local Air-Gapped LLM).
+
+
+
+
+
+
+
+Table 1: Environment Variables (.env)
+Variable Name
+Required
+Type
+Description
+GITHUB_TOKEN
+Yes
+String
+PAT for reading PR diffs and posting review comments.
+JIRA_API_TOKEN
+Yes
+String
+Basic Auth token to fetch requirement descriptions.
+GROQ_API_KEY
+Optional
+String
+Needed if INFERENCE_MODE is set to cloud for fast Llama-3 access.
+INFERENCE_MODE
+Yes
+Enum
+cloud-free (Groq API) or local (Ollama execution).
+LOG_LEVEL
+No
+String
+Determines verbosity of system telemetry (INFO, DEBUG).
+Table 2: System Threshold Constants
+Parameter
+Value
+Location
+Description
+PARITY_THRESHOLD
+0.80
+engine/analysis.py
+The minimum Cosine Similarity score required to merge code.
+VECTOR_DIMS
+384
+engine/embedding.py
+Dimensions output by the all-MiniLM-L6-v2 transformer model.
+MAX_RETRIES
+3
+api/agent.py
+Maximum LLM generation retries if the JSON output is malformed.
+CACHE_TTL
+86400
+DiskCache
+Time-to-Live (seconds) for hashed vector embeddings.
+
+7. Performance Optimization & Security
+7.1 Caching Strategy
+Embedding generation is a computationally expensive task. To prevent O(N) scaling bottlenecks, the system uses DiskCache. 1. raw_string -> sha256(raw_string) 2. The hash acts as a Key in the DB. 3. If code hasn’t changed since the last PR commit, lookup takes O(1) time (~2ms), completely bypassing the neural network.
+7.2 Air-Gapped Security Architecture
+Security is paramount in enterprise codebases. * No Code Exfiltration: Unlike standard OpenAI wrappers, the SentenceTransformer neural network is downloaded once and runs natively on the local hardware. * Local Inference: The system supports a flip to INFERENCE_MODE=local, which drops Groq and routes all reasoning tasks to a locally hosted Ollama instance, ensuring 100% data retention within the VPC. * Schema Validation: api/models.py uses strict Pydantic definitions. Any malformed or malicious webhook JSON sent from external CI platforms is instantly rejected with HTTP 422, preventing injection attacks.
+
+8. System Outputs & Demo Executions
+8.1 Terminal Output: Offline End-to-End Test (mock_test.py)
+[INFO] Starting DocuGuard Simulation Pipeline...[DEBUG] Extracting Jira Text from MOCK_TICKET_101[DEBUG] Extracting Code Logic via AST parser...[INFO] Generating vector embeddings (Cache Miss - Model Inference active)[INFO] Calculating Cosine Parity Matrix...[WARNING] Parity Score Calculated: 0.62. Fails Threshold (0.80).[INFO] Invoking Autonomous Llama-3 Agent for Root Cause Analysis...[SUCCESS] Agent analysis generated.--------------------------------------------------PIPELINE VERDICT: FAILUREMissing Document Updates: - Jira ticket does not specify the new Redis caching layer added to the database connection logic.Suggested Markdown Fix:+ **Technical Implementation Addendum:** Database interactions now route through a Redis cache to optimize latency.--------------------------------------------------
+8.2 GitHub Actions Output (Simulated)
+Run docuguard-action@v1Sending PR diff to DocuGuard validation server...HTTP 406 Not AcceptableValidation Failed. Code semantics do not match Issue [DOC-102].Posting automated comment to PR...Error: Process completed with exit code 1.
+8.3 Streamlit Dashboard UI (app.py)
+Parity Analysis Tab: 
+Template Checker Tab: 
+
+9. Conclusion & Future Enhancements
+DocuGuard represents a paradigm shift in CI/CD quality assurance by introducing mathematical semantics to the code review process. By acting as an autonomous gatekeeper, it permanently eliminates Documentation Drift, ensuring that enterprise knowledge bases remain accurate and robust.
+Future Roadmap: 
+1. Multi-Language AST Support: Extending the parsing engine via TreeSitter to support Go, TypeScript, and Java natively. 
+2. Real-time IDE Integration: Moving the validation engine upstream via a VSCode extension to warn developers of documentation drift before they even push the commit. 
+3. Automated Jira Updates: Granting the LLM write permissions to automatically update Atlassian tickets if the developer approves the suggested Markdown.

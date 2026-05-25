@@ -10,8 +10,6 @@ const leadershipRoles = [
     organization: "ACM Student Chapter",
     duration: "2024 - Present",
     icon: Users,
-    color: "text-blue-600",
-    bgColor: "bg-blue-50 dark:bg-blue-900/20",
     description: "Leading technical initiatives and coordinating member engagement activities.",
     activities: [
       "Organized 15+ technical workshops and coding competitions",
@@ -26,8 +24,6 @@ const leadershipRoles = [
     organization: "Tech Fest 2025",
     duration: "2024 - 2025",
     icon: Award,
-    color: "text-purple-600",
-    bgColor: "bg-purple-50 dark:bg-purple-900/20",
     description: "Overseeing planning and execution of the institute's major technical festival.",
     activities: [
       "Leading a team of 100+ volunteers across multiple departments",
@@ -42,8 +38,6 @@ const leadershipRoles = [
     organization: "National Service Scheme (NSS)",
     duration: "2023 - Present",
     icon: Megaphone,
-    color: "text-green-600",
-    bgColor: "bg-green-50 dark:bg-green-900/20",
     description: "Leading media outreach and event coverage for social service activities.",
     activities: [
       "Created digital content for 30+ social service campaigns",
@@ -58,8 +52,6 @@ const leadershipRoles = [
     organization: "Volunteer Service Organization (VSO)",
     duration: "2022 - Present",
     icon: Heart,
-    color: "text-red-600",
-    bgColor: "bg-red-50 dark:bg-red-900/20",
     description: "Teaching underprivileged students and organizing volunteer initiatives.",
     activities: [
       "Taught 50+ underprivileged children in mathematics and science",
@@ -74,8 +66,6 @@ const leadershipRoles = [
     organization: "MIT Bengaluru Open Source Community (MBOSC)",
     duration: "2024 - Present",
     icon: Lightbulb,
-    color: "text-orange-600",
-    bgColor: "bg-orange-50 dark:bg-orange-900/20",
     description: "Fostering open-source culture through collaboration, mentorship, and contributions.",
     activities: [
       "Mentored 30+ students in open-source contributions",
@@ -90,8 +80,6 @@ const leadershipRoles = [
     organization: "Electoral Literacy Club (ELC)",
     duration: "2023 - 2024",
     icon: Target,
-    color: "text-indigo-600",
-    bgColor: "bg-indigo-50 dark:bg-indigo-900/20",
     description: "Educating and raising awareness about electoral processes and democratic participation.",
     activities: [
       "Organized voter registration drives for 500+ students",
@@ -106,8 +94,6 @@ const leadershipRoles = [
     organization: "Avalokana (MIT-BLR's Official Magazine)",
     duration: "2024 - Present",
     icon: BookOpen,
-    color: "text-teal-600",
-    bgColor: "bg-teal-50 dark:bg-teal-900/20",
     description: "Managing editorial team and content for the official campus publication.",
     activities: [
       "Led editorial team of 20+ writers and designers",
@@ -123,84 +109,81 @@ const Leadership = () => {
   return (
     <section
       id="leadership"
-      className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800"
+      className="py-24 bg-background relative overflow-hidden text-foreground border-t border-border/30"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          viewport={{ once: true }}
+          className="mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            Leadership & Community Impact
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4 text-foreground">
+            Leadership & Community
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 mx-auto mb-8"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+          <p className="text-lg text-muted-foreground">
             Driving positive change through leadership roles in technical, social, and academic organizations
           </p>
         </motion.div>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {leadershipRoles.map((role, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              viewport={{ once: true }}
             >
-              <Card className="hover:shadow-2xl transition-all duration-500 border-l-4 border-l-transparent hover:border-l-blue-500 group">
-                <CardHeader>
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+              <Card className="h-full hover:shadow-md transition-all duration-300 border border-border/50 bg-card/30 backdrop-blur-sm group hover:border-border">
+                <CardHeader className="pb-3">
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="flex items-start space-x-4">
-                      <div
-                        className={`p-3 rounded-full ${role.bgColor} group-hover:scale-110 transition-transform duration-300`}
-                      >
-                        <role.icon className={`h-6 w-6 ${role.color}`} />
+                      <div className="p-2.5 rounded-lg bg-background border border-border/50 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                        <role.icon className="h-5 w-5" />
                       </div>
                       <div>
-                        <CardTitle className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">
+                        <CardTitle className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
                           {role.title}
                         </CardTitle>
-                        <div className="flex items-center mt-2">
-                          <span className={`font-semibold ${role.color}`}>{role.organization}</span>
+                        <div className="font-medium text-sm text-foreground mt-1.5">
+                          {role.organization}
                         </div>
-                        <p className="text-gray-600 dark:text-gray-400 mt-2">{role.description}</p>
+                        <p className="text-muted-foreground mt-1 text-sm">{role.description}</p>
                       </div>
                     </div>
-                    <div className="mt-4 lg:mt-0">
-                      <div className="flex items-center text-gray-600 dark:text-gray-400">
-                        <Calendar className="h-4 w-4 mr-2" />
+                    <div className="md:mt-0">
+                      <div className="flex items-center text-muted-foreground text-xs font-medium uppercase tracking-widest bg-secondary/50 px-2.5 py-1 rounded-md border border-border/30">
+                        <Calendar className="h-3 w-3 mr-1.5" />
                         <span>{role.duration}</span>
                       </div>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-2 gap-6 pt-2">
                     <div>
-                      <h4 className="font-semibold mb-3 flex items-center">
-                        <Target className="h-4 w-4 mr-2 text-blue-600" />
+                      <h4 className="font-medium text-xs uppercase tracking-widest mb-3 flex items-center text-muted-foreground">
+                        <Target className="h-3 w-3 mr-1.5" />
                         Key Activities
                       </h4>
                       <ul className="space-y-2">
                         {role.activities.map((activity, idx) => (
-                          <li key={idx} className="flex items-start">
-                            <span className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                            <span className="text-gray-700 dark:text-gray-300 text-sm">{activity}</span>
+                          <li key={idx} className="flex items-start text-sm text-foreground">
+                            <span className="w-1.5 h-1.5 bg-muted-foreground/50 rounded-full mt-1.5 mr-2.5 flex-shrink-0"></span>
+                            <span>{activity}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-3 flex items-center">
-                        <Award className="h-4 w-4 mr-2 text-green-600" />
+                      <h4 className="font-medium text-xs uppercase tracking-widest mb-3 flex items-center text-muted-foreground">
+                        <Award className="h-3 w-3 mr-1.5" />
                         Impact & Results
                       </h4>
-                      <div
-                        className={`p-4 rounded-lg ${role.bgColor} border-l-4 ${role.color.replace("text-", "border-l-")}`}
-                      >
-                        <p className="text-gray-700 dark:text-gray-300 font-medium">{role.impact}</p>
+                      <div className="p-3.5 rounded-lg bg-background/50 border border-border/30 border-l-2 border-l-primary/50">
+                        <p className="text-foreground font-medium text-sm leading-relaxed">{role.impact}</p>
                       </div>
                     </div>
                   </div>
@@ -215,7 +198,8 @@ const Leadership = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
+          viewport={{ once: true }}
+          className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
         >
           {[
             { number: "7+", label: "Leadership Roles", icon: Users },
@@ -225,15 +209,15 @@ const Leadership = () => {
           ].map((stat, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="text-center"
+              viewport={{ once: true }}
             >
-              <Card className="p-6 hover:shadow-lg transition-all duration-300">
-                <stat.icon className="h-8 w-8 text-blue-600 mx-auto mb-3" />
-                <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{stat.number}</div>
-                <div className="text-gray-600 dark:text-gray-400 text-sm">{stat.label}</div>
+              <Card className="p-5 h-full flex flex-col items-center text-center border border-border/50 bg-card/30 backdrop-blur-sm group hover:bg-card/50 transition-colors">
+                <stat.icon className="h-6 w-6 text-muted-foreground group-hover:text-foreground transition-colors mb-3" />
+                <div className="text-2xl font-bold text-foreground mb-1">{stat.number}</div>
+                <div className="text-xs font-medium uppercase tracking-widest text-muted-foreground">{stat.label}</div>
               </Card>
             </motion.div>
           ))}

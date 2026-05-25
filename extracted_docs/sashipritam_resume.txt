@@ -1,0 +1,124 @@
+SASHI PRITAM MANANDI ANAND
+sashipritam@gmail.com|+91 93439 34320|Bengaluru, India
+LinkedIn|Portfolio
+Professional Summary
+AI & Data Analytics Engineer with hands-on experience in machine learning, NLP, LLM-powered analytics systems, ETL
+pipelines, and scalable data engineering workflows. Skilled in Python, SQL, Spark, FastAPI, and cloud-native analytics
+platforms for intelligent automation, predictive modeling, and business intelligence.
+Technical Skills
+Programming:Python, SQL, Java, JavaScript
+Data Science:Pandas, NumPy, Scikit-learn, EDA, Statistical Analysis, Feature Engineering, Forecasting, Time-Series
+Analysis
+AI/NLP:LLMs, RAG, NLP, SentenceTransformers, Semantic Search, Vector Databases, Prompt Engineering
+Data Engineering:PySpark, Apache Kafka, Airflow, ETL Pipelines, BigQuery, AWS S3, Spark SQL, Data Warehousing
+Visualization:Plotly, Matplotlib, Seaborn, Streamlit
+Databases:MySQL, MongoDB, Neo4j, SQLite
+Frameworks & Tools:FastAPI, Docker, Git, Jupyter, Google Colab, VS Code, AWS(S3, EC2)
+Education
+B.Tech in Information Technology (Minor: Data Analytics)09/2022 – 06/2026
+Manipal Institute of Technology, MAHE Bengaluru
+Key Coursework: Data Structures, Database Systems, Cloud Computing, Machine Learning, Data Mining, Computer
+Networks, Software Engineering.
+Work Experience
+Incedo Inc 01/2026 – Present
+Software Engineer Trainee
+Autonomous Data Analysis & Visualization Agent
+•Aim:Developed an AI-powered analytics platform to enable non-technical users to perform automated data analysis
+and visualization using natural language queries.
+•Procedure:Built metadata-driven Python workflows usingPandas, Plotly, Streamlit, and Groq LLMswith
+secure sandboxed execution and self-healingretry mechanisms for automated debugging.
+•Result:Generated interactive dashboards, automated EDA reports, and conversational business insights while elimi-
+nating manual scripting and improving analytical scalability.
+AI-Based Sensitive Data Detection & Privacy Analytics System
+•Aim:Developed an AI-native sensitive data governance pipeline to securely detect, mask, and govern sensitive enter-
+prise data before analytics, ETL processing, and AI/LLM usage.
+•Procedure:Built a modular pipeline usingFastAPI, Streamlit, Pandas, SQLite, Presidio/spaCy NLP mod-
+els, regex-based detection, tokenization, audit logging, and Informatica XML metadataanalysis workflows.
+•Result:Automated PII detection, masking, governance reporting, and secure data-sharing workflows while improving
+privacy compliance, data quality, and operational transparency.
+SQL-to-BigQuery AI Migration Platform
+•Aim:Developed an autonomous database migration engine to enable zero-downtime migration from legacy databases
+to cloud-native warehouses such asGoogle BigQuerywhile reducing manual SQL conversion efforts.
+•Procedure:Built CDC-based streaming and AI-assisted SQL transpilation pipelines usingDebezium, Apache
+Kafka, Airflow, SQLGlot, FastAPI, and BigQuerywith LLM-driven query transformation workflows.
+•Result:Automated database synchronization, procedural SQL conversion, and migration parity validation, improving
+migration reliability and minimizing downtime risks during cloud modernization.
+NLP-Based Semantic Documentation Analytics System
+•Aim:Developed an AI-powered semantic validation pipeline to detect documentation drift and ensure alignment
+between software documentation and source code within CI/CD workflows.
+•Procedure:Built NLP and ETL-based workflows using AST parsing, SentenceTransformers, ChromaDB, cosine
+similarity analysis, and LLM-powered root-cause reasoning for semantic parity validation.
+•Result:Automated semantic compliance checking, reduced documentation inconsistencies, and introduced an AI-
+driven quality gate for enterprise software development pipelines.
+Data Engineering & Analytics Capstone: Zomato Urban Logistics & Restaurant Intelligence Pipeline
+•Aim:Developed a cloud-native urban logistics analytics pipeline to optimize food delivery operations, identify high-
+demand low-efficiency zones, and improve metropolitan delivery intelligence.
+•Procedure:Built distributed ETL and geospatial analytics workflows using MySQL, PySpark, AWS S3, AWS Glue,
+and Apache Airflow with Haversine-based distance calculations and automated orchestration pipelines.
+•Result:Generated operational dashboards, delivery efficiency insights, traffic-delay analytics, and scalable business
+intelligence workflows for real-time urban logistics optimization.
+NTT DATA 05/2025 – 08/2025
+Associate Software Engineer / Research Intern
+•Processed, cleaned, and validated large-scale datasets from APIs and internal logs usingPython (Pandas, NumPy)
+and SQL, improving consistency by 35%.
+•Designed and deployed a graph-basedRetrieval-Augmented Generation (RAG)system using Neo4j, semantic
+search, and LLMs for contextual data retrieval.
+•BuiltETL pipelinesfor entity extraction and knowledge graph construction, enabling automated multi-hop reasoning
+and visualization.
+•Developed anAI Stock Market Assistant (Llama3 + yFinance)for time-series forecasting, anomaly detection,
+and statistical insights.
+•Collaborated in Agile sprints, participated in peer code reviews, and integrated version control and CI/CD pipelines.
+Intel 12/2024 – 02/2025
+Project Intern
+•Conductedexploratory data analysis (EDA)and performance evaluation of RAG pipelines using academic PDF
+datasets.
+•Data sets cleaned, transformed, and standardized; validated data accuracy through statistical profiling and sampling
+checks.
+•Automated data preprocessing workflows inPython, enhancing model retrieval precision by 15%.
+•Created visual summaries of data metrics using Matplotlib/Seaborn and ensured reproducibility through version control
+(Git).
+Selected Projects
+•Email Phishing Detection
+Tech Stack:Python, Machine Learning, Pandas, Scikit-learn, SIEM Integration
+Built a machine learning-based phishing detection pipeline using feature engineering, oversampling, and model opti-
+mization techniques, achieving 95% precision while reducing false positives by 18%.
+•Spotify Song Genre Prediction
+Tech Stack:Python, Pandas, Matplotlib, Scikit-learn
+Built supervised and unsupervised machine learning pipelines for Spotify genre classification using feature engineering,
+PCA dimensionality reduction, normalization, and hyperparameter tuning to improve prediction accuracy by 15%.
+•YouTube Data Visualization & Analysis
+Tech Stack:Python, Pandas, Plotly, Seaborn, Statsmodels
+Analyzed 1000+ YouTube channels to identify subscriber growth and content engagement trends through data cleaning,
+missing-value handling, category validation, and time-series forecasting with interactive analytical dashboards.
+Publications & Research Experience
+•Book Chapter: Cybersecurity in Military Applications (Co-Authored)
+Focus:Analyzed cyber challenges and defense strategies emphasizing blockchain for secure data analytics.
+Result:Proposed frameworks for data integrity, identity management, and encrypted communication in military logis-
+tics.
+•Paper: Analysis of Network Traffic Characteristics in Malicious and Benign Flows
+Focus:Investigated traffic patterns using ML-driven data analytics for threat detection.
+Result:Improved network flow classification presented using statistical and ML methods.
+•Paper: Advanced Phishing Detection Using Machine Learning
+Focus:Designed phishing classification models with data preprocessing and feature optimization.
+Result:Achieved high precision in phishing detection and presented results at an international conference.
+•Paper: Traffic Volume Analysis and Reduction Strategies in Urban Environments
+Focus:Designed machine learning regression models for urban traffic volume analysis and congestion prediction using
+Bangalore traffic datasets.
+Result:Achieved best performance with AdaBoost Regressor (R²0.8042, MAE 0.0397, MSE 0.0053), demonstrating
+strong predictive accuracy for smart-city traffic optimization and reduction strategies.
+Certifications
+IBM: Python for Data Science, AI & Development — Software Engineering — Introduction to Cloud Computing
+Google: Data Analytics Fundamentals — Computer Networking (The Bits and Bytes)
+AWS: AI Practitioner Certification
+Illinois Tech: Computer and Peripheral Hardware
+LearnQuest: Object-Oriented Hierarchies in Java
+Leadership & Responsibilities
+•Vice President, Tech Fest 2025 – Directed analytics and reporting systems for 2000+ participants.
+•General Secretary, ACM Student Chapter – Organized data analytics bootcamps and coding challenges.
+•Vice Chair, MBOSC (Manipal Bengaluru Open Source Community) – Led data-centric open source initiatives and
+mentoring sessions.
+Hackathons
+•Winner – HackNova 2024 (Schneider Electric):Built IoT-enabled data analytics system for real-time energy
+monitoring and anomaly detection.
+•Participant – HackNite (CodeBasis):Developed collaborative data visualization and tracking dashboard for
+distributed teams.

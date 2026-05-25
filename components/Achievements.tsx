@@ -12,8 +12,6 @@ const achievements = [
       "Developed a smart energy management solution using IoT sensors and real-time analytics for industrial environments, hosted by Schneider Electric",
     icon: Trophy,
     category: "Hackathon Victory",
-    color: "text-yellow-600",
-    bgColor: "bg-yellow-50 dark:bg-yellow-900/20",
     date: "December 2024",
     recognition: "1st Place among 200+ teams",
   },
@@ -23,8 +21,6 @@ const achievements = [
       "Achieved national-level recognition in martial arts, demonstrating discipline, dedication, and competitive excellence",
     icon: Medal,
     category: "Sports Achievement",
-    color: "text-red-600",
-    bgColor: "bg-red-50 dark:bg-red-900/20",
     date: "2018",
     recognition: "National Level Champion",
   },
@@ -34,8 +30,6 @@ const achievements = [
       "Co-authored book chapter and presented papers at international conferences on cybersecurity and technology",
     icon: Star,
     category: "Academic Recognition",
-    color: "text-blue-600",
-    bgColor: "bg-blue-50 dark:bg-blue-900/20",
     date: "2024-2025",
     recognition: "5 Publications & Presentations",
   },
@@ -45,8 +39,6 @@ const achievements = [
       "Consistently participated in competitive hackathons, building innovative solutions in cybersecurity and collaborative platforms",
     icon: Zap,
     category: "Innovation & Competition",
-    color: "text-purple-600",
-    bgColor: "bg-purple-50 dark:bg-purple-900/20",
     date: "2024",
     recognition: "Top Performer",
   },
@@ -56,8 +48,6 @@ const achievements = [
       "Completed advanced level training in mental mathematics and calculation techniques, enhancing cognitive abilities",
     icon: Crown,
     category: "Skill Mastery",
-    color: "text-green-600",
-    bgColor: "bg-green-50 dark:bg-green-900/20",
     date: "Early Education",
     recognition: "Advanced Level Certification",
   },
@@ -67,8 +57,6 @@ const achievements = [
       "Recognized for outstanding performance in multiple internships at leading tech companies including NTT DATA, Intel, and Corizo",
     icon: Award,
     category: "Professional Recognition",
-    color: "text-indigo-600",
-    bgColor: "bg-indigo-50 dark:bg-indigo-900/20",
     date: "2024-2025",
     recognition: "Industry Appreciation",
   },
@@ -76,59 +64,52 @@ const achievements = [
 
 const Achievements = () => {
   return (
-    <section id="achievements" className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="achievements" className="py-24 bg-secondary/30 text-foreground relative overflow-hidden border-t border-border/30">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          viewport={{ once: true }}
+          className="mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            Achievements & Recognition
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4 text-foreground">
+            Achievements
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 mx-auto mb-8"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Celebrating milestones and recognition earned through dedication, innovation, and excellence
+          <p className="text-lg text-muted-foreground">
+            Milestones and recognition across technical and extracurricular domains
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {achievements.map((achievement, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ scale: 1.02, y: -5 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              viewport={{ once: true }}
             >
-              <Card className="h-full hover:shadow-2xl transition-all duration-500 group relative overflow-hidden">
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-blue-50/50 dark:to-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                <CardHeader className="relative z-10">
+              <Card className="h-full hover:shadow-md transition-all duration-300 border border-border/50 bg-card/50 backdrop-blur-sm group hover:border-border flex flex-col">
+                <CardHeader className="pb-3 flex-grow-0">
                   <div className="flex items-center justify-between mb-4">
-                    <div
-                      className={`p-3 rounded-full ${achievement.bgColor} group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <achievement.icon className={`h-8 w-8 ${achievement.color} group-hover:animate-pulse`} />
+                    <div className="p-2 rounded-lg bg-background border border-border/50 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                      <achievement.icon className="h-5 w-5" />
                     </div>
-                    <Badge variant="outline" className="text-xs">
+                    <Badge variant="outline" className="text-[10px] border-border/50 bg-background/50 text-muted-foreground">
                       {achievement.category}
                     </Badge>
                   </div>
-                  <CardTitle className="text-lg font-bold group-hover:text-blue-600 transition-colors duration-300">
+                  <CardTitle className="text-sm font-semibold group-hover:text-primary transition-colors duration-300 leading-snug">
                     {achievement.title}
                   </CardTitle>
-                  <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-                    <span>{achievement.date}</span>
-                    <Badge variant="secondary" className="text-xs">
-                      {achievement.recognition}
-                    </Badge>
-                  </div>
                 </CardHeader>
-                <CardContent className="relative z-10">
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{achievement.description}</p>
+                <CardContent className="flex-grow flex flex-col pt-0">
+                  <p className="text-muted-foreground text-xs leading-relaxed mb-4 flex-grow">{achievement.description}</p>
+                  <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground pt-4 border-t border-border/30 mt-auto">
+                    <span>{achievement.date}</span>
+                    <span className="text-foreground">{achievement.recognition}</span>
+                  </div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -140,30 +121,29 @@ const Achievements = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
+          viewport={{ once: true }}
           className="mt-16"
         >
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white">
-              Achievement Highlights
-            </h3>
+          <div className="border border-border/50 bg-card/30 rounded-2xl p-8 backdrop-blur-sm">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { number: "1", label: "National Championship", icon: Medal },
                 { number: "1", label: "Hackathon Victory", icon: Trophy },
                 { number: "5+", label: "Publications", icon: Star },
-                { number: "3", label: "Tech Internships", icon: Award },
+                { number: "4", label: "Tech Roles", icon: Award },
               ].map((stat, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
                   className="text-center"
                 >
-                  <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <stat.icon className="h-8 w-8 text-blue-600 mx-auto mb-3" />
-                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{stat.number}</div>
-                    <div className="text-gray-600 dark:text-gray-400 text-sm font-medium">{stat.label}</div>
+                  <div className="flex flex-col items-center">
+                    <stat.icon className="h-6 w-6 text-muted-foreground mb-3" />
+                    <div className="text-2xl font-bold text-foreground mb-1">{stat.number}</div>
+                    <div className="text-xs font-medium uppercase tracking-widest text-muted-foreground">{stat.label}</div>
                   </div>
                 </motion.div>
               ))}

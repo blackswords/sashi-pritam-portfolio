@@ -2,16 +2,14 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
-import { Moon, Sun, Menu, X, Sparkles } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 const Navbar = () => {
   const [mounted, setMounted] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme, setTheme } = useTheme()
 
   useEffect(() => {
     setMounted(true)
@@ -70,9 +68,9 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 z-50 w-full transition-all duration-500 ${
+        className={`fixed top-0 z-50 w-full transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl shadow-lg border-b border-blue-200/20 dark:border-blue-800/20"
+            ? "bg-background/80 backdrop-blur-md shadow-sm border-b border-border/40"
             : "bg-transparent"
         }`}
       >
@@ -80,11 +78,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center">
               <Link href="/" className="flex items-center space-x-2 group">
-                <div className="relative">
-                  <Sparkles className="h-7 w-7 sm:h-8 sm:w-8 text-blue-600 dark:text-blue-400 group-hover:text-teal-500 transition-colors duration-300" />
-                  <div className="absolute inset-0 bg-blue-600/20 rounded-full blur-lg group-hover:bg-teal-500/30 transition-all duration-300"></div>
-                </div>
-                <span className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 via-teal-500 to-emerald-400 bg-clip-text text-transparent">
+                <span className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-muted-foreground">
                   Sashi Pritam
                 </span>
               </Link>
@@ -96,16 +90,15 @@ const Navbar = () => {
                 {navItems.map((item, index) => (
                   <motion.div
                     key={item.href}
-                    initial={{ opacity: 0, y: -20 }}
+                    initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.05 }}
                   >
                     <button
                       onClick={() => handleNavClick(item.href)}
-                      className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 font-medium relative group px-3 py-2"
+                      className="text-muted-foreground hover:text-foreground transition-colors duration-200 text-sm font-medium px-3 py-2"
                     >
                       {item.label}
-                      <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-blue-600 to-teal-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                     </button>
                   </motion.div>
                 ))}
@@ -113,34 +106,21 @@ const Navbar = () => {
             </div>
 
             <div className="flex items-center space-x-2 sm:space-x-4">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-                className="rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-all duration-300 h-9 w-9 sm:h-10 sm:w-10"
-              >
-                {theme === "light" ? (
-                  <Moon className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600 dark:text-blue-400" />
-                ) : (
-                  <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" />
-                )}
-              </Button>
-
               {/* Mobile menu button */}
               <div className="mobile-menu-container md:hidden">
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 h-9 w-9 sm:h-10 sm:w-10"
+                  className="rounded-lg hover:bg-secondary/50 h-9 w-9 text-foreground"
                   onClick={(e) => {
                     e.stopPropagation()
                     setIsOpen(!isOpen)
                   }}
                 >
                   {isOpen ? (
-                    <X className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                    <X className="h-5 w-5" />
                   ) : (
-                    <Menu className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                    <Menu className="h-5 w-5" />
                   )}
                 </Button>
               </div>
@@ -159,7 +139,7 @@ const Navbar = () => {
             className="fixed inset-0 z-40 md:hidden"
           >
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
 
             {/* Menu Panel */}
             <motion.div
@@ -167,56 +147,42 @@ const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.3 }}
-              className="mobile-menu-container absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white dark:bg-gray-900 shadow-2xl"
+              className="mobile-menu-container absolute right-0 top-0 h-full w-[80vw] max-w-sm bg-background border-l border-border/50 shadow-2xl"
             >
               <div className="flex flex-col h-full">
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-                  <div className="flex items-center space-x-2">
-                    <Sparkles className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                    <span className="text-lg font-bold bg-gradient-to-r from-blue-600 via-teal-500 to-emerald-400 bg-clip-text text-transparent">
-                      Menu
-                    </span>
-                  </div>
+                <div className="flex items-center justify-between p-6 border-b border-border/30">
+                  <span className="text-lg font-semibold tracking-tight text-foreground">
+                    Menu
+                  </span>
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => setIsOpen(false)}
-                    className="rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+                    className="rounded-lg hover:bg-secondary/50 text-foreground"
                   >
                     <X className="h-5 w-5" />
                   </Button>
                 </div>
 
                 {/* Navigation Links */}
-                <div className="flex-1 py-6">
-                  <div className="space-y-1 px-6">
+                <div className="flex-1 overflow-y-auto py-6">
+                  <div className="space-y-1 px-4">
                     {navItems.map((item, index) => (
                       <motion.button
                         key={item.href}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
+                        transition={{ delay: index * 0.05 }}
                         onClick={() => handleNavClick(item.href)}
-                        className="w-full text-left px-4 py-3 text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-all duration-300 flex items-center"
+                        className="w-full text-left px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-colors duration-200"
                       >
-                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
                         {item.label}
                       </motion.button>
                     ))}
                   </div>
                 </div>
 
-                {/* Footer */}
-                <div className="p-6 border-t border-gray-200 dark:border-gray-700">
-                  <div className="text-center">
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">Available for New Opportunities</p>
-                    <div className="flex justify-center space-x-3">
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                      <span className="text-xs text-green-600 dark:text-green-400 font-medium">Online</span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </motion.div>
           </motion.div>
