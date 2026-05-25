@@ -1,16 +1,31 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, MapPin, Building } from "lucide-react"
 
 const experiences = [
   {
+    title: "Software Engineer Trainee",
+    company: "Incedo Inc.",
+    duration: "Jan 2026 - Present",
+    location: "Chennai, India",
+    description: [
+      "Autonomous AI-Powered Data Analysis & Visualization Agent: Developed a metadata-driven Streamlit analytics platform using Llama-3.3-70b/Groq that translates natural language queries into executable Python code with static validation, local environment sandboxing, and a self-healing retry loop.",
+      "AI-Native Sensitive Data Detection & Privacy Analytics System: Engineered a FastAPI/Streamlit data sanitization pipeline utilizing Presidio/spaCy NLP, custom regex patterns, and Fernet encryption, integrating an Informatica PowerCenter XML parser to auto-recommend column-level masking rules.",
+      "Aegis-Migrate (Autonomous Database Migration Engine): Designed zero-downtime CDC replication using Debezium and Apache Kafka to stream write-ahead logs to BigQuery, with a dual-layered SQLGlot AST / LLM Transpiler and Airflow data validation DAGs."
+    ],
+    skills: [
+      "Python", "FastAPI", "BigQuery", "Apache Kafka", "Apache Airflow", 
+      "Llama 3.3", "Groq API", "Pandas", "Plotly", "Debezium", "SQLGlot", 
+      "Presidio NLP", "Fernet Cryptography", "SQLite", "XML Parsing"
+    ],
+  },
+  {
     title: "Research and Developer Intern",
     company: "NTT DATA",
     duration: "May 2025 - Aug 2025",
-    location: "Bengaluru,Karnataka",
+    location: "Bengaluru, India",
     description: [
       "Designed and developed a hybrid Retrieval-Augmented Generation (RAG) platform that integrates graph databases, semantic search, and LLMs for advanced enterprise knowledge management.",
       "Automated extraction and representation of entities/relationships from multi-format documents into a dynamic, queryable knowledge graph (Neo4j), enabling multi-hop reasoning and visualization.",
@@ -22,7 +37,7 @@ const experiences = [
     title: "Project Intern",
     company: "Intel",
     duration: "Dec 2024 - Feb 2025",
-    location: "Bengaluru,Karnataka",
+    location: "Bengaluru, India",
     description: [
       "Evaluated Pre-built Retrieval-Augmented Generation pipeline on academic PDFs, analyzing retrieval and LLM response quality.",
       "Contributed to UI/UX discussions and improvements for better user experience.",
@@ -46,75 +61,85 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-24 bg-background relative overflow-hidden">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          viewport={{ once: true }}
+          className="mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            Work Experience
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4 text-foreground">
+            Experience
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 mx-auto mb-8"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            My professional journey through internships at leading tech companies
+          <p className="text-lg text-muted-foreground">
+            Professional journey and technical contributions
           </p>
         </motion.div>
 
-        <div className="space-y-8">
+        <div className="space-y-12">
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50"
             >
-              <Card className="hover:shadow-xl transition-all duration-300 border-l-4 border-l-blue-500">
-                <CardHeader>
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                    <div>
-                      <CardTitle className="text-xl font-bold text-gray-900 dark:text-white">{exp.title}</CardTitle>
-                      <div className="flex items-center mt-2 text-blue-600 dark:text-blue-400">
-                        <Building className="h-4 w-4 mr-2" />
-                        <span className="font-semibold">{exp.company}</span>
-                      </div>
-                    </div>
-                    <div className="mt-4 md:mt-0 space-y-2">
-                      <div className="flex items-center text-gray-600 dark:text-gray-400">
-                        <Calendar className="h-4 w-4 mr-2" />
-                        <span>{exp.duration}</span>
-                      </div>
-                      <div className="flex items-center text-gray-600 dark:text-gray-400">
-                        <MapPin className="h-4 w-4 mr-2" />
-                        <span>{exp.location}</span>
-                      </div>
-                    </div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-secondary/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
+              
+              <header className="z-10 mb-2 mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground sm:col-span-2">
+                {exp.duration}
+              </header>
+
+              <div className="z-10 sm:col-span-6">
+                <h3 className="font-medium leading-snug text-foreground text-lg flex items-center mb-1">
+                  <div>
+                    {exp.title} · <span className="text-foreground">{exp.company}</span>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 mb-4">
-                    {exp.description.map((item, idx) => (
-                      <li key={idx} className="flex items-start">
-                        <span className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                        <span className="text-gray-700 dark:text-gray-300">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.skills.map((skill, idx) => (
+                </h3>
+                
+                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4 font-medium">
+                  <div className="flex items-center">
+                    <MapPin className="h-3.5 w-3.5 mr-1" />
+                    <span>{exp.location}</span>
+                  </div>
+                </div>
+
+                <ul className="space-y-3 mb-6">
+                  {exp.description.map((item, idx) => (
+                    <li key={idx} className="flex items-start">
+                      <span className="text-muted-foreground text-sm leading-relaxed">
+                        {item.includes(":") ? (
+                          <>
+                            <strong className="text-foreground font-medium">
+                              {item.split(":")[0]}:
+                            </strong>
+                            {item.substring(item.indexOf(":") + 1)}
+                          </>
+                        ) : (
+                          item
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="flex flex-wrap gap-2">
+                  {exp.skills.map((skill, idx) => (
+                    <li key={idx}>
                       <Badge
-                        key={idx}
                         variant="secondary"
-                        className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                        className="bg-secondary/50 text-foreground text-xs py-1 px-3 rounded-full font-medium border-border/50 transition-colors hover:bg-secondary"
                       >
                         {skill}
                       </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           ))}
         </div>

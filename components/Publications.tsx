@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { FileText, Users, Calendar } from "lucide-react"
+import { FileText, Users, Calendar, MapPin } from "lucide-react"
 
 const publications = [
   {
@@ -49,20 +49,20 @@ const publications = [
 
 const Publications = () => {
   return (
-    <section id="publications" className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="publications" className="py-24 bg-background relative overflow-hidden text-foreground border-t border-border/30">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          viewport={{ once: true }}
+          className="mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            Publications & Research
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4 text-foreground">
+            Publications
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 mx-auto mb-8"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            My contributions to academic research and publications in cybersecurity and technology
+          <p className="text-lg text-muted-foreground">
+            Academic research and contributions in cybersecurity and technology
           </p>
         </motion.div>
 
@@ -72,44 +72,47 @@ const Publications = () => {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              viewport={{ once: true }}
             >
-              <Card className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-blue-500">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
+              <Card className="hover:shadow-md transition-all duration-300 border border-border/50 bg-card/30 backdrop-blur-sm hover:border-border group">
+                <CardHeader className="pb-3">
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="flex-1">
-                      <div className="flex items-center mb-2">
-                        <FileText className="h-5 w-5 text-blue-600 mr-2" />
-                        <Badge variant="outline" className="text-xs">
+                      <div className="flex items-center mb-3 space-x-2">
+                        <div className="p-1.5 rounded-md bg-background border border-border/50 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                          <FileText className="h-4 w-4" />
+                        </div>
+                        <Badge variant="outline" className="text-[10px] border-border/50 bg-background/50 text-muted-foreground uppercase tracking-widest font-medium">
                           {pub.type}
                         </Badge>
-                        <Badge variant="secondary" className="text-xs ml-2">
+                        <Badge variant="secondary" className="text-[10px] bg-secondary/50 text-foreground border border-border/30 uppercase tracking-widest font-medium">
                           {pub.role}
                         </Badge>
                       </div>
-                      <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">
+                      <CardTitle className="text-lg font-medium text-foreground leading-snug group-hover:text-primary transition-colors">
                         {pub.title}
                       </CardTitle>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent>
-                  {pub.description && <p className="text-gray-600 dark:text-gray-400 mb-4">{pub.description}</p>}
+                <CardContent className="pt-0">
+                  {pub.description && <p className="text-muted-foreground text-sm mb-4 leading-relaxed">{pub.description}</p>}
                   {pub.conference && (
-                    <div className="space-y-2">
-                      <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                        <Users className="h-4 w-4 mr-2" />
-                        <span>{pub.conference}</span>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-y-2 gap-x-6 text-xs text-muted-foreground pt-4 border-t border-border/30">
+                      <div className="flex items-center">
+                        <Users className="h-3.5 w-3.5 mr-2" />
+                        <span className="font-medium text-foreground">{pub.conference}</span>
                       </div>
                       {pub.date && (
-                        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                          <Calendar className="h-4 w-4 mr-2" />
+                        <div className="flex items-center">
+                          <Calendar className="h-3.5 w-3.5 mr-2" />
                           <span>{pub.date}</span>
                         </div>
                       )}
-                      <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                        <span className="font-medium">Venue: </span>
-                        <span className="ml-1">{pub.venue}</span>
+                      <div className="flex items-center">
+                        <MapPin className="h-3.5 w-3.5 mr-2" />
+                        <span>{pub.venue}</span>
                       </div>
                     </div>
                   )}

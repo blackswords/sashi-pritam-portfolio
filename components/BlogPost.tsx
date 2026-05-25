@@ -209,14 +209,14 @@ const BlogPost = ({ post }: BlogPostProps) => {
               ))}
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-slate-900 dark:text-white">
               {post.title}
             </h1>
 
             <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">{post.excerpt}</p>
 
             {/* Author and Meta Info */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-gradient-to-r from-blue-50 to-teal-50 dark:from-blue-900/20 dark:to-teal-900/20 rounded-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/80 rounded-xl">
               <div className="flex items-center space-x-4">
                 <img
                   src={post.author.avatar || "/placeholder.svg"}
@@ -286,14 +286,14 @@ const BlogPost = ({ post }: BlogPostProps) => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-16"
         >
-          <Card className="bg-gradient-to-r from-blue-50 to-teal-50 dark:from-blue-900/20 dark:to-teal-900/20 border-0">
+          <Card className="premium-glow-card border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 backdrop-blur-sm">
             <CardContent className="p-8 text-center">
               <h3 className="text-2xl font-bold mb-4">Enjoyed this article?</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Connect with me to discuss more about AI, technology, and innovation.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild className="bg-gradient-to-r from-blue-600 to-teal-500">
+                <Button asChild className="bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white">
                   <Link href="/#contact">Get in Touch</Link>
                 </Button>
                 <Button variant="outline" asChild>
