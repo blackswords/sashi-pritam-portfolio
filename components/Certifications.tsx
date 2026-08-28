@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { TiltCard } from "@/components/ui/tilt-card"
 import { Award } from "lucide-react"
 
 const certifications = [
@@ -79,22 +80,24 @@ const Certifications = () => {
               transition={{ duration: 0.5, delay: index * 0.05 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full hover:shadow-md transition-all duration-300 border border-border/50 bg-card/50 backdrop-blur-sm group hover:border-border">
-                <CardHeader className="pb-2 pt-4 px-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <Award className="h-5 w-5 text-foreground/50 group-hover:text-foreground transition-colors flex-shrink-0" />
-                    <Badge variant="outline" className="text-[10px] border-border/50 bg-background/50 text-muted-foreground font-medium">
-                      {cert.category}
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mt-3 leading-snug">
-                    {cert.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="px-4 pb-4">
-                  <p className="text-muted-foreground font-medium text-xs">{cert.issuer}</p>
-                </CardContent>
-              </Card>
+              <TiltCard maxTilt={6} className="h-full rounded-xl">
+                <Card className="h-full border-0 border-l-2 border-l-primary/40 bg-card/40 backdrop-blur-sm group hover:bg-card/70 hover:border-l-primary transition-all duration-300 rounded-xl">
+                  <CardHeader className="pb-2 pt-4 px-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <Award className="h-5 w-5 text-foreground/50 group-hover:text-primary transition-colors flex-shrink-0" />
+                      <Badge variant="outline" className="text-[10px] border-border/50 bg-background/50 text-muted-foreground font-medium">
+                        {cert.category}
+                      </Badge>
+                    </div>
+                    <CardTitle className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors mt-3 leading-snug">
+                      {cert.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-4 pb-4">
+                    <p className="text-muted-foreground font-medium text-xs">{cert.issuer}</p>
+                  </CardContent>
+                </Card>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

@@ -175,7 +175,7 @@ Built in just **10 days**, this Graph-Based RAG shows that with the right abstra
 - **Deployment:** Production-ready with monitoring and error handling
 - **Visualization:** Custom graph visualization with real-time interaction
 
-The complete source code and documentation are available on [GitHub](https://github.com/sashipritam/graph-rag-system), showcasing a production-ready implementation that can be adapted for various enterprise use cases.
+The complete source code and documentation are available on [GitHub](https://github.com/blackswords/graph_based_Rag), showcasing a production-ready implementation that can be adapted for various enterprise use cases.
 
 ---
 
@@ -188,7 +188,7 @@ The complete source code and documentation are available on [GitHub](https://git
     comments: 12,
     author: {
       name: "Sashi Pritam Manandi Anand",
-      avatar: "/profile-photo.jpg",
+      avatar: "/profile-photo.png",
     },
     seo: {
       metaTitle: "Building a Graph-Based RAG System in 10 Days - Complete Guide",
@@ -473,10 +473,7 @@ The camp's success lies not just in the tangible improvements made to communitie
 
 This experience reinforces that true education extends beyond classrooms to encompass character building, social responsibility, and community engagement. The bonds formed, lessons learned, and commitments made during this camp will continue to inspire and guide these young leaders throughout their lives.
 
-**The legacy of NSS Special Camp 2025 lives on in every act of service, every moment of compassion, and every commitment to making the world a better place.**
-
----
-**`,
+**The legacy of NSS Special Camp 2025 lives on in every act of service, every moment of compassion, and every commitment to making the world a better place.**`,
     date: "2025-6-12",
     readTime: "6 min read",
     tags: ["NSS", "Community Service", "Social Impact", "MIT", "Volunteering", "Leadership"],
@@ -485,7 +482,7 @@ This experience reinforces that true education extends beyond classrooms to enco
     comments: 23,
     author: {
       name: "Sashi Pritam Manandi Anand",
-      avatar: "/profile-photo.jpg",
+      avatar: "/profile-photo.png",
     },
     seo: {
       metaTitle: "5th Annual NSS Special Camp 2025: Unity in Service at MIT Manipal & Bengaluru",
@@ -811,7 +808,7 @@ As I continue my journey in AI/ML, the lessons learned at NTT DATA will serve as
     comments: 19,
     author: {
       name: "Sashi Pritam Manandi Anand",
-      avatar: "/profile-photo.jpg",
+      avatar: "/profile-photo.png",
     },
     seo: {
       metaTitle: "My NTT DATA Internship: From Campus to Real-World AI Development",
@@ -1152,7 +1149,7 @@ The Hike and Heal experience encapsulates everything I love about NSS: the oppor
     comments: 28,
     author: {
       name: "Sashi Pritam Manandi Anand",
-      avatar: "/profile-photo.jpg",
+      avatar: "/profile-photo.png",
     },
     seo: {
       metaTitle: "Hike and Heal: NSS MIT Bengaluru's Environmental Adventure at Shivaganga Hills",

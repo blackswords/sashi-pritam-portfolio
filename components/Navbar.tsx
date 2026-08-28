@@ -2,17 +2,28 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/projects", label: "Projects" },
+  { href: "/leadership", label: "Leadership" },
+  { href: "/credentials", label: "Credentials" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+]
+
 const Navbar = () => {
-  const [mounted, setMounted] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
-    setMounted(true)
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
     }
@@ -42,28 +53,7 @@ const Navbar = () => {
     }
   }, [isOpen])
 
-  if (!mounted) {
-    return null
-  }
-
-  const navItems = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#leadership", label: "Leadership" },
-    { href: "#achievements", label: "Achievements" },
-    { href: "#contact", label: "Contact" },
-  ]
-
-  const handleNavClick = (href: string) => {
-    setIsOpen(false)
-    // Smooth scroll to section
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href))
 
   return (
     <>
@@ -86,7 +76,7 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-8">
+              <div className="ml-10 flex items-baseline space-x-6 lg:space-x-8">
                 {navItems.map((item, index) => (
                   <motion.div
                     key={item.href}
@@ -94,12 +84,22 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
                   >
-                    <button
-                      onClick={() => handleNavClick(item.href)}
-                      className="text-muted-foreground hover:text-foreground transition-colors duration-200 text-sm font-medium px-3 py-2"
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={`relative transition-colors duration-200 text-sm font-medium px-3 py-2 ${
+                        isActive(item.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      }`}
                     >
                       {item.label}
-                    </button>
+                      {isActive(item.href) && (
+                        <motion.span
+                          layoutId="nav-active-indicator"
+                          className="absolute left-3 right-3 -bottom-1 h-px bg-primary"
+                          transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                        />
+                      )}
+                    </Link>
                   </motion.div>
                 ))}
               </div>
@@ -169,16 +169,25 @@ const Navbar = () => {
                 <div className="flex-1 overflow-y-auto py-6">
                   <div className="space-y-1 px-4">
                     {navItems.map((item, index) => (
-                      <motion.button
+                      <motion.div
                         key={item.href}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.05 }}
-                        onClick={() => handleNavClick(item.href)}
-                        className="w-full text-left px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-colors duration-200"
                       >
-                        {item.label}
-                      </motion.button>
+                        <Link
+                          href={item.href}
+                          onClick={() => setIsOpen(false)}
+                          aria-current={isActive(item.href) ? "page" : undefined}
+                          className={`block w-full text-left px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 ${
+                            isActive(item.href)
+                              ? "text-foreground bg-secondary/40"
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary/30"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </motion.div>
                     ))}
                   </div>
                 </div>

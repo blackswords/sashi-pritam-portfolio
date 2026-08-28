@@ -8,7 +8,7 @@ const leadershipRoles = [
   {
     title: "General Secretary",
     organization: "ACM Student Chapter",
-    duration: "2024 - Present",
+    duration: "2024 - 2025",
     icon: Users,
     description: "Leading technical initiatives and coordinating member engagement activities.",
     activities: [
@@ -36,7 +36,7 @@ const leadershipRoles = [
   {
     title: "Media Head",
     organization: "National Service Scheme (NSS)",
-    duration: "2023 - Present",
+    duration: "2023 - 2025",
     icon: Megaphone,
     description: "Leading media outreach and event coverage for social service activities.",
     activities: [
@@ -50,7 +50,7 @@ const leadershipRoles = [
   {
     title: "Educator & Volunteer",
     organization: "Volunteer Service Organization (VSO)",
-    duration: "2022 - Present",
+    duration: "2022 - 2025",
     icon: Heart,
     description: "Teaching underprivileged students and organizing volunteer initiatives.",
     activities: [
@@ -64,7 +64,7 @@ const leadershipRoles = [
   {
     title: "Vice Chair",
     organization: "MIT Bengaluru Open Source Community (MBOSC)",
-    duration: "2024 - Present",
+    duration: "2024 - 2025",
     icon: Lightbulb,
     description: "Fostering open-source culture through collaboration, mentorship, and contributions.",
     activities: [
@@ -92,7 +92,7 @@ const leadershipRoles = [
   {
     title: "Editor-in-Chief",
     organization: "Avalokana (MIT-BLR's Official Magazine)",
-    duration: "2024 - Present",
+    duration: "2024 - 2025",
     icon: BookOpen,
     description: "Managing editorial team and content for the official campus publication.",
     activities: [

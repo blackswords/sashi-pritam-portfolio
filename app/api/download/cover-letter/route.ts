@@ -5,7 +5,7 @@ import { join } from "path"
 export async function GET() {
   try {
     // Path to the cover letter file in the public folder
-    const filePath = join(process.cwd(), "public", "SashiPritam_Coverletter.pdf")
+    const filePath = join(process.cwd(), "public", "cover-letter.pdf")
 
     // Read the file
     const fileBuffer = await readFile(filePath)

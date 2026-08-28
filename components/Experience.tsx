@@ -22,7 +22,7 @@ const experiences = [
     ],
   },
   {
-    title: "Research and Developer Intern",
+    title: "Associate Software Engineer / Research Intern",
     company: "NTT DATA",
     duration: "May 2025 - Aug 2025",
     location: "Bengaluru, India",

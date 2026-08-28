@@ -1,15 +1,19 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Poppins, JetBrains_Mono } from "next/font/google"
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/Navbar"
+import Footer from "@/components/Footer"
 
-const inter = Inter({ subsets: ["latin"] })
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-poppins",
+  variable: "--font-inter",
+})
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
 })
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -17,14 +21,15 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sashipritam.com"),
   title: "Sashi Pritam Manandi Anand",
   description:
-    "Innovative AI Engineer and Technology Leader specializing in Machine Learning, Full-Stack Development, and Enterprise Solutions. Experience at NTT DATA, Intel, and Corizo.",
+    "AI/ML Engineer and Technology Leader specializing in LLM-powered systems, data engineering, and full-stack development. Experience at Incedo, NTT DATA, Intel, and Corizo.",
   keywords: "AI Engineer, Machine Learning, Software Developer, Data Science, Technology Leader, Innovation",
   authors: [{ name: "Sashi Pritam Manandi Anand" }],
   openGraph: {
     title: "Sashi Pritam Manandi Anand",
-    description: "Innovative AI Engineer with expertise in ML, full-stack development, and leadership",
+    description: "AI/ML Engineer with expertise in LLM systems, data engineering, and full-stack development",
     url: "https://sashipritam.com",
     siteName: "Sashi Pritam Portfolio",
     type: "website",
@@ -37,11 +42,16 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${jetbrainsMono.variable}`}>
-      <body className={`${inter.className} font-sans antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans antialiased bg-grain">
         <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

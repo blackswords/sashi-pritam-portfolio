@@ -209,7 +209,7 @@ const BlogGrid = () => {
             </div>
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium w-full sm:w-auto h-10 px-6">
-                <Link href="/#contact">Get in Touch</Link>
+                <Link href="/contact">Get in Touch</Link>
               </Button>
               <Button variant="outline" asChild className="border-border/50 hover:bg-secondary text-foreground font-medium w-full sm:w-auto h-10 px-6">
                 <a href="https://linkedin.com/in/sashipritam-ma" target="_blank" rel="noopener noreferrer">

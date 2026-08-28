@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { FileText, Users, Calendar, MapPin } from "lucide-react"
+import { FileText, Users, Calendar, MapPin, ExternalLink } from "lucide-react"
 
 const publications = [
   {
@@ -12,6 +12,7 @@ const publications = [
     role: "Co-Author",
     description:
       "Comprehensive analysis of cybersecurity challenges in military applications and proposed countermeasures.",
+    url: "https://www.routledge.com/Artificial-Intelligence-for-Military-Applications-with-Blockchain/HL-M-AV-HB/p/book/9781032712703",
   },
   {
     title: "Analysis of Network Traffic Characteristic in Malicious and Benign Flows",
@@ -20,6 +21,7 @@ const publications = [
     conference: "2nd International Conference on New Frontiers in Communication, Automation, Management and Security",
     date: "July 12-13, 2025",
     venue: "Presidency University",
+    url: "https://www.researchgate.net/publication/397932624_Analysis_of_Network_Traffic_Characteristics_in_Malicious_and_Benign_Flows",
   },
   {
     title: "Advanced Phishing Using Machine Learning",
@@ -28,6 +30,7 @@ const publications = [
     conference: "2nd International Conference on New Frontiers in Communication, Automation, Management and Security",
     date: "July 12-13, 2025",
     venue: "Presidency University",
+    url: "https://www.researchgate.net/publication/397932541_Advanced_Phishing_Detection_through_Machine_Learning_A_comprehensive_Evaluation_of_Algorithms_and_Interpretability",
   },
   {
     title: "Traffic Volume Analysis and Reduction Strategies in Urban Environments",
@@ -36,6 +39,7 @@ const publications = [
     conference: "2nd International Conference on New Frontiers in Communication, Automation, Management and Security",
     date: "July 12-13, 2025",
     venue: "Presidency University",
+    url: "https://www.researchgate.net/publication/397928223_Traffic_Volume_Analysis_and_Reduction_Strategies_in_Urban_Environments",
   },
   {
     title:
@@ -44,6 +48,7 @@ const publications = [
     role: "Presenter",
     conference: "Indian Symposium on Computer Systems (IndoSys)",
     venue: "MIT-Bengaluru",
+    url: null,
   },
 ]
 
@@ -75,7 +80,16 @@ const Publications = () => {
               transition={{ duration: 0.5, delay: index * 0.05 }}
               viewport={{ once: true }}
             >
-              <Card className="hover:shadow-md transition-all duration-300 border border-border/50 bg-card/30 backdrop-blur-sm hover:border-border group">
+              <Card className="hover:shadow-md transition-all duration-300 border border-border/50 bg-card/30 backdrop-blur-sm hover:border-border group relative overflow-hidden">
+                {pub.url && (
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute inset-0 z-10"
+                    aria-label={`Read "${pub.title}" (opens in a new tab)`}
+                  />
+                )}
                 <CardHeader className="pb-3">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="flex-1">
@@ -90,8 +104,11 @@ const Publications = () => {
                           {pub.role}
                         </Badge>
                       </div>
-                      <CardTitle className="text-lg font-medium text-foreground leading-snug group-hover:text-primary transition-colors">
-                        {pub.title}
+                      <CardTitle className="text-lg font-medium text-foreground leading-snug group-hover:text-primary transition-colors flex items-start gap-2">
+                        <span>{pub.title}</span>
+                        {pub.url && (
+                          <ExternalLink className="h-4 w-4 mt-1 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
+                        )}
                       </CardTitle>
                     </div>
                   </div>

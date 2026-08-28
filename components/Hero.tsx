@@ -1,16 +1,26 @@
 "use client"
 
+import dynamic from "next/dynamic"
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
+import { TiltCard } from "@/components/ui/tilt-card"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { Github, Linkedin, Mail, Download, FileText, ArrowRight } from "lucide-react"
 
+const Hero3D = dynamic(() => import("@/components/Hero3D"), { ssr: false })
+
 const Hero = () => {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section
       id="home"
       className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background text-foreground pt-20"
     >
       <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+      <div className="absolute -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-primary/10 blur-[120px]"></div>
+      <div className="absolute -bottom-40 -right-20 w-[32rem] h-[32rem] rounded-full bg-primary/[0.06] blur-[140px]"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-16">
         <motion.div
@@ -58,10 +68,10 @@ const Hero = () => {
               className="w-full sm:w-auto border-border/50 bg-transparent hover:bg-secondary/50 font-medium px-8 h-12 rounded-lg text-foreground"
               asChild
             >
-              <a href="#contact">
+              <Link href="/contact">
                 Let's Connect
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+              </Link>
             </Button>
           </div>
 
@@ -109,24 +119,31 @@ const Hero = () => {
           className="lg:w-2/5 flex justify-center lg:justify-end"
         >
           <div className="relative">
-            <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden border border-border/50 bg-secondary/20 backdrop-blur-sm p-2">
-              <div className="w-full h-full rounded-xl overflow-hidden bg-muted">
-                <img
-                  src="/profile-photo.jpg"
-                  alt="Sashi Pritam Manandi Anand"
-                  className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500"
-                  loading="eager"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement
-                    if (target.src.includes(".jpg")) {
-                      target.src = "/profile-photo.png"
-                    } else {
-                      target.src = "/placeholder.svg?height=400&width=400&text=SP"
-                    }
-                  }}
-                />
+            {!prefersReducedMotion && (
+              <div className="absolute -inset-14 sm:-inset-16 -z-10" aria-hidden>
+                <Hero3D />
               </div>
-            </div>
+            )}
+            <TiltCard maxTilt={7} className="rounded-2xl">
+              <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden border border-border/50 bg-secondary/20 backdrop-blur-sm p-2 shadow-warm">
+                <div className="w-full h-full rounded-xl overflow-hidden bg-muted">
+                  <img
+                    src="/profile-photo.png"
+                    alt="Sashi Pritam Manandi Anand"
+                    className="w-full h-full object-cover object-[33%_center] grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+                    loading="eager"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement
+                      if (target.src.includes(".png")) {
+                        target.src = "/profile-photo.jpg"
+                      } else {
+                        target.src = "/placeholder.svg?height=400&width=400&text=SP"
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+            </TiltCard>
           </div>
         </motion.div>
       </div>

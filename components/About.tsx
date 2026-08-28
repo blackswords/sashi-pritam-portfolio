@@ -19,6 +19,8 @@ const skills = [
   { name: "Cloud Computing", icon: Cloud, category: "Technologies", level: 82 },
 ]
 
+const skillCategories = Array.from(new Set(skills.map((s) => s.category)))
+
 const About = () => {
   return (
     <section
@@ -38,12 +40,13 @@ const About = () => {
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
             Technology professional with comprehensive experience in AI/ML engineering, data science, and
-            software engineering. Currently pursuing B.Tech in Information Technology with specialization in Data
-            Analytics at{" "}
+            software engineering. B.Tech graduate in Information Technology with a specialization in Data
+            Analytics from{" "}
             <span className="font-medium text-foreground">
               Manipal Institute of Technology, Bengaluru
             </span>
-            .
+            , currently working as a Software Engineer Trainee at{" "}
+            <span className="font-medium text-foreground">Incedo Inc.</span>
           </p>
         </motion.div>
 
@@ -58,27 +61,30 @@ const About = () => {
           <h3 className="text-xl font-medium mb-6 text-foreground tracking-tight">
             Core Competencies
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {skills.map((skill, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                viewport={{ once: true }}
-              >
-                <Card className="h-full border border-border/50 bg-card/30 backdrop-blur-sm group hover:bg-card/60 transition-colors duration-300">
-                  <CardContent className="p-5 flex items-center">
-                    <div className="p-2.5 rounded-lg bg-background border border-border/50 text-muted-foreground mr-4 group-hover:text-foreground transition-colors duration-300">
-                      <skill.icon className="h-5 w-5" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium text-sm text-foreground">{skill.name}</h4>
-                      <p className="text-xs text-muted-foreground mt-0.5">{skill.category}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
+          <div className="space-y-6">
+            {skillCategories.map((category, catIndex) => (
+              <div key={category} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground w-28 flex-shrink-0">
+                  {category}
+                </span>
+                <div className="flex flex-wrap gap-2.5">
+                  {skills
+                    .filter((s) => s.category === category)
+                    .map((skill, index) => (
+                      <motion.div
+                        key={skill.name}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.4, delay: catIndex * 0.1 + index * 0.04 }}
+                        viewport={{ once: true }}
+                        className="flex items-center gap-2 pl-3 pr-4 py-2 rounded-full border border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/40 hover:bg-card/70 transition-colors duration-300 group"
+                      >
+                        <skill.icon className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <span className="text-sm font-medium text-foreground">{skill.name}</span>
+                      </motion.div>
+                    ))}
+                </div>
+              </div>
             ))}
           </div>
         </motion.div>
